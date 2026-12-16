@@ -153,6 +153,9 @@ class HJSONParser
                     } else {
                         break;
                     }
+                } elseif ($this->ch === "\n" || $this->ch === "\r") {
+                    // a quoted string can't contain a raw line break
+                    break;
                 } else {
                     $string .= $this->ch;
                 }
